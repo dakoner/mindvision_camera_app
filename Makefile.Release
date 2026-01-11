@@ -232,6 +232,19 @@ release/moc_mainwindow.cpp: mainwindow.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qlayout.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qlayoutitem.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qgridlayout.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QHBoxLayout \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QCheckBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qcheckbox.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QSpinBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qspinbox.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qabstractspinbox.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtGui/qvalidator.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtCore/qregularexpression.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QDoubleSpinBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QStatusBar \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qstatusbar.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QGroupBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qgroupbox.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtCore/QDebug \
 		MindVisionCamera.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtCore/QObject \
@@ -477,6 +490,19 @@ release/main.o: main.cpp mainwindow.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qlayout.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qlayoutitem.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qgridlayout.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QHBoxLayout \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QCheckBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qcheckbox.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QSpinBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qspinbox.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qabstractspinbox.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtGui/qvalidator.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtCore/qregularexpression.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QDoubleSpinBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QStatusBar \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qstatusbar.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QGroupBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qgroupbox.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtCore/QDebug \
 		MindVisionCamera.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtCore/QObject \
@@ -619,6 +645,19 @@ release/mainwindow.o: mainwindow.cpp mainwindow.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qlayout.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qlayoutitem.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qgridlayout.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QHBoxLayout \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QCheckBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qcheckbox.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QSpinBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qspinbox.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qabstractspinbox.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtGui/qvalidator.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtCore/qregularexpression.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QDoubleSpinBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QStatusBar \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qstatusbar.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QGroupBox \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qgroupbox.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtCore/QDebug \
 		MindVisionCamera.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtCore/QObject \
@@ -634,7 +673,10 @@ release/mainwindow.o: mainwindow.cpp mainwindow.h \
 		Include/CameraApi.h \
 		Include/CameraDefine.h \
 		Include/CameraStatus.h \
-		../../../Qt/5.15.2/mingw81_64/include/QtGui/QPixmap
+		../../../Qt/5.15.2/mingw81_64/include/QtGui/QPixmap \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QFormLayout \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/qformlayout.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtWidgets/QLayout
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\mainwindow.o mainwindow.cpp
 
 release/MindVisionCamera.o: MindVisionCamera.cpp MindVisionCamera.h \
@@ -734,7 +776,8 @@ release/MindVisionCamera.o: MindVisionCamera.cpp MindVisionCamera.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtCore/qset.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtCore/qcontiguouscache.h \
 		../../../Qt/5.15.2/mingw81_64/include/QtCore/qsharedpointer.h \
-		../../../Qt/5.15.2/mingw81_64/include/QtCore/qsharedpointer_impl.h
+		../../../Qt/5.15.2/mingw81_64/include/QtCore/qsharedpointer_impl.h \
+		../../../Qt/5.15.2/mingw81_64/include/QtCore/QElapsedTimer
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\MindVisionCamera.o MindVisionCamera.cpp
 
 release/moc_mainwindow.o: release/moc_mainwindow.cpp 

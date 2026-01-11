@@ -5,6 +5,12 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QCheckBox>
+#include <QSpinBox>
+#include <QDoubleSpinBox>
+#include <QStatusBar>
+#include <QGroupBox>
 #include <QDebug>
 #include "MindVisionCamera.h"
 
@@ -18,9 +24,15 @@ public:
 
 private slots:
     void updateFrame(QImage image);
+    void updateFps(double fps);
     void handleCameraError(QString message);
     void onStartClicked();
     void onStopClicked();
+    
+    // Control Slots
+    void onAutoExposureToggled(bool checked);
+    void onExposureTimeChanged(double value);
+    void onGainChanged(int value);
 
 private:
     // UI Elements
@@ -29,6 +41,15 @@ private:
     QLabel *m_videoLabel;
     QPushButton *m_startBtn;
     QPushButton *m_stopBtn;
+    
+    // Controls
+    QGroupBox *m_controlsGroup;
+    QCheckBox *m_chkAutoExposure;
+    QDoubleSpinBox *m_spinExposureTime;
+    QSpinBox *m_spinGain;
+    
+    // Status Bar
+    QLabel *m_fpsLabel;
 
     // Camera Object
     MindVisionCamera *m_camera;

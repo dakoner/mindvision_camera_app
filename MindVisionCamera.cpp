@@ -298,3 +298,55 @@ void MindVisionCamera::getAnalogGainRange(int &min, int &max)
     min = m_capInfo.sExposeDesc.uiAnalogGainMin;
     max = m_capInfo.sExposeDesc.uiAnalogGainMax;
 }
+
+bool MindVisionCamera::setRoi(bool enable)
+{
+    if (!m_isOpen) return false;
+
+    // We must restart the stream if it's running because the worker buffer size depends on resolution
+    bool wasRunning = (m_workerThread != nullptr);
+    if (wasRunning) {
+        stop();
+    }
+
+    tSdkImageResolution tResolution;
+    // Initialize with current just in case, though we will overwrite
+    CameraGetImageResolution(m_hCamera, &tResolution);
+
+    if (enable) {
+        // Set to 640x480 Custom ROI
+        tResolution.iIndex = 0xFF; // Custom resolution index
+        tResolution.iWidth = 640;
+        tResolution.iHeight = 480;
+        
+        // Try to center the ROI
+        int maxWidth = m_capInfo.pImageSizeDesc[0].iWidth;
+        int maxHeight = m_capInfo.pImageSizeDesc[0].iHeight;
+        
+        if (maxWidth > 640 && maxHeight > 480) {
+            tResolution.iHOffsetFOV = (maxWidth - 640) / 2;
+            tResolution.iVOffsetFOV = (maxHeight - 480) / 2;
+        } else {
+            tResolution.iHOffsetFOV = 0;
+            tResolution.iVOffsetFOV = 0;
+        }
+    } else {
+        // Restore to Full Resolution (Preset 0)
+        tResolution.iIndex = 0;
+        tResolution.iWidth = m_capInfo.pImageSizeDesc[0].iWidth;
+        tResolution.iHeight = m_capInfo.pImageSizeDesc[0].iHeight;
+        tResolution.iHOffsetFOV = 0;
+        tResolution.iVOffsetFOV = 0;
+    }
+
+    if (CameraSetImageResolution(m_hCamera, &tResolution) != CAMERA_STATUS_SUCCESS) {
+        // If failed, try to restore state (restart if was running)
+        if (wasRunning) start();
+        return false;
+    }
+
+    if (wasRunning) {
+        return start();
+    }
+    return true;
+}

@@ -38,6 +38,7 @@ private slots:
     void onExposureTimeChanged(double value);
     void onExposureSliderChanged(int value);
     void onGainChanged(int value);
+    void onRoiToggled(bool checked);
 
 private:
     // UI Elements
@@ -51,6 +52,7 @@ private:
     // Controls
     QGroupBox *m_controlsGroup;
     QCheckBox *m_chkAutoExposure;
+    QCheckBox *m_chkRoi;
     QDoubleSpinBox *m_spinExposureTime;
     QSlider *m_sliderExposure;
     QSpinBox *m_spinGain;
@@ -64,6 +66,7 @@ private:
     // Recording
     VideoThread *m_videoThread;
     bool m_recordingRequested;
+    double m_currentFps;
 };
 
 #endif // MAINWINDOW_H

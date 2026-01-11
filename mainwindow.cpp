@@ -24,6 +24,9 @@ MainWindow::MainWindow(QWidget *parent)
     m_chkAutoExposure = new QCheckBox("Auto Exposure", this);
     m_chkAutoExposure->setChecked(true); // Default to Auto
     
+    m_chkRoi = new QCheckBox("High FPS ROI (640x480)", this);
+    m_chkRoi->setChecked(false);
+
     m_spinExposureTime = new QDoubleSpinBox(this);
     m_spinExposureTime->setSuffix(" ms");
     m_spinExposureTime->setRange(0.1, 1000.0); // Default range, will be updated
@@ -38,6 +41,7 @@ MainWindow::MainWindow(QWidget *parent)
     m_spinGain->setRange(0, 100); // Default range, will be updated
     
     controlsLayout->addRow(m_chkAutoExposure);
+    controlsLayout->addRow(m_chkRoi);
     controlsLayout->addRow("Exposure Time:", m_spinExposureTime);
     controlsLayout->addRow("Exposure Slider:", m_sliderExposure);
     controlsLayout->addRow("Analog Gain:", m_spinGain);
@@ -77,6 +81,7 @@ MainWindow::MainWindow(QWidget *parent)
     
     // Control Connections
     connect(m_chkAutoExposure, &QCheckBox::toggled, this, &MainWindow::onAutoExposureToggled);
+    connect(m_chkRoi, &QCheckBox::toggled, this, &MainWindow::onRoiToggled);
     connect(m_spinExposureTime, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &MainWindow::onExposureTimeChanged);
     connect(m_sliderExposure, &QSlider::valueChanged, this, &MainWindow::onExposureSliderChanged);
     connect(m_spinGain, QOverload<int>::of(&QSpinBox::valueChanged), this, &MainWindow::onGainChanged);
@@ -90,6 +95,7 @@ MainWindow::MainWindow(QWidget *parent)
     
     m_videoThread = new VideoThread(this);
     m_recordingRequested = false;
+    m_currentFps = 30.0;
 }
 
 MainWindow::~MainWindow()
@@ -193,9 +199,9 @@ void MainWindow::updateFrame(QImage image)
         if (m_recordingRequested) {
             m_recordingRequested = false;
             // Start video thread with current image dimensions
-            // We assume 30fps for header metadata or use last reported fps? 
-            // For now hardcoded 30.0 or we can get it from somewhere.
-            m_videoThread->startRecording(image.width(), image.height(), 30.0, "output.avi");
+            // Use current FPS, defaulting to 30 if invalid
+            double recordFps = (m_currentFps > 0.1) ? m_currentFps : 30.0;
+            m_videoThread->startRecording(image.width(), image.height(), recordFps, "output.avi");
         }
 
         if (m_videoThread->isRunning()) {
@@ -210,6 +216,7 @@ void MainWindow::updateFrame(QImage image)
 
 void MainWindow::updateFps(double fps)
 {
+    m_currentFps = fps;
     m_fpsLabel->setText(QString("FPS: %1").arg(fps, 0, 'f', 1));
 }
 
@@ -292,4 +299,16 @@ void MainWindow::onExposureSliderChanged(int value)
 void MainWindow::onGainChanged(int value)
 {
     m_camera->setAnalogGain(value);
+}
+
+void MainWindow::onRoiToggled(bool checked)
+{
+    if (!m_camera->setRoi(checked)) {
+        // Revert check state if failed
+        m_chkRoi->blockSignals(true);
+        m_chkRoi->setChecked(!checked);
+        m_chkRoi->blockSignals(false);
+        // Optionally show an error, but simple revert is often enough or log it
+        qDebug() << "Failed to set ROI mode.";
+    }
 }

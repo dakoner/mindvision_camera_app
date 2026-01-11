@@ -79,6 +79,9 @@ public:
     Q_INVOKABLE void getExposureTimeRange(double &minMs, double &maxMs);
     Q_INVOKABLE void getAnalogGainRange(int &min, int &max);
 
+    // ROI
+    Q_INVOKABLE bool setRoi(bool enable);
+
 signals:
     // Signal for UI to update (connect this to your QML or Widget)
     void frameReady(QImage image);

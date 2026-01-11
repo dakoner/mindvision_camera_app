@@ -260,6 +260,7 @@ Makefile: mindvision_camera_app.pro ../../../Qt/5.15.2/mingw81_64/mkspecs/win32-
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/resolve_config.prf \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/exclusive_builds_post.prf \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/default_post.prf \
+		../../../Qt/5.15.2/mingw81_64/mkspecs/features/win32/console.prf \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/precompile_header.prf \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/warn_on.prf \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/qt.prf \
@@ -270,7 +271,6 @@ Makefile: mindvision_camera_app.pro ../../../Qt/5.15.2/mingw81_64/mkspecs/win32-
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/uic.prf \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/qmake_use.prf \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/file_copies.prf \
-		../../../Qt/5.15.2/mingw81_64/mkspecs/features/win32/windows.prf \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/testcase_targets.prf \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/exceptions.prf \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/yacc.prf \
@@ -279,7 +279,6 @@ Makefile: mindvision_camera_app.pro ../../../Qt/5.15.2/mingw81_64/mkspecs/win32-
 		../../../Qt/5.15.2/mingw81_64/lib/Qt5Widgets.prl \
 		../../../Qt/5.15.2/mingw81_64/lib/Qt5Gui.prl \
 		../../../Qt/5.15.2/mingw81_64/lib/Qt5Core.prl \
-		../../../Qt/5.15.2/mingw81_64/lib/qtmain.prl \
 		../../../Qt/5.15.2/mingw81_64/mkspecs/features/build_pass.prf
 	$(QMAKE) -o Makefile mindvision_camera_app.pro
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/spec_pre.prf:
@@ -472,6 +471,7 @@ Makefile: mindvision_camera_app.pro ../../../Qt/5.15.2/mingw81_64/mkspecs/win32-
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/resolve_config.prf:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/exclusive_builds_post.prf:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/default_post.prf:
+../../../Qt/5.15.2/mingw81_64/mkspecs/features/win32/console.prf:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/precompile_header.prf:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/warn_on.prf:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/qt.prf:
@@ -482,7 +482,6 @@ Makefile: mindvision_camera_app.pro ../../../Qt/5.15.2/mingw81_64/mkspecs/win32-
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/uic.prf:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/qmake_use.prf:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/file_copies.prf:
-../../../Qt/5.15.2/mingw81_64/mkspecs/features/win32/windows.prf:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/testcase_targets.prf:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/exceptions.prf:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/yacc.prf:
@@ -491,7 +490,6 @@ mindvision_camera_app.pro:
 ../../../Qt/5.15.2/mingw81_64/lib/Qt5Widgets.prl:
 ../../../Qt/5.15.2/mingw81_64/lib/Qt5Gui.prl:
 ../../../Qt/5.15.2/mingw81_64/lib/Qt5Core.prl:
-../../../Qt/5.15.2/mingw81_64/lib/qtmain.prl:
 ../../../Qt/5.15.2/mingw81_64/mkspecs/features/build_pass.prf:
 qmake: FORCE
 	@$(QMAKE) -o Makefile mindvision_camera_app.pro

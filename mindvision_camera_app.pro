@@ -3,6 +3,7 @@ greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 TARGET = mindvision_camera_app
 TEMPLATE = app
+CONFIG += console
 
 DEFINES += QT_DEPRECATED_WARNINGS
 
@@ -13,11 +14,13 @@ INCLUDEPATH += Include
 SOURCES += \
     main.cpp \
     mainwindow.cpp \
-    MindVisionCamera.cpp
+    MindVisionCamera.cpp \
+    VideoThread.cpp
 
 HEADERS += \
     mainwindow.h \
-    MindVisionCamera.h
+    MindVisionCamera.h \
+    VideoThread.h
 
 # Link against the MindVision SDK library
 # Point to the Lib directory and link against the X64 library

@@ -50,30 +50,7 @@ void CameraWorker::process()
             frameCount++;
             if (fpsTimer.elapsed() >= 1000) {
                 double fps = frameCount * 1000.0 / fpsTimer.elapsed();
-                // We emit this via the parent object by proxy or direct connection.
-                // Since this worker doesn't know about MindVisionCamera instance, 
-                // we should add a signal to CameraWorker.
-                // But for simplicity in this generated code, we will emit it here if we added the signal
-                // Wait, I need to add the signal to CameraWorker header first? 
-                // Yes, I assumed it in the plan. Let's assume the header update included it.
-                // Actually, the header update did NOT include fpsChanged in CameraWorker, 
-                // it included it in MindVisionCamera.
-                // I will add a signal 'fpsReport(double)' to CameraWorker in this file context? 
-                // No, I must match the header.
-                // Let's rely on the frameReady frequency in the main thread for FPS or add it properly.
-                // Re-reading the header update: I added fpsChanged to MindVisionCamera, NOT CameraWorker.
-                // Correct approach: Update CameraWorker declaration in the CPP file? No, it's in the H file.
-                // I will update the H file again to add fpsReport to CameraWorker if needed, 
-                // OR calculate FPS in MindVisionCamera::frameReady proxy.
-                // Calculating in Worker is better.
-                // I will assume I can update the H file again or add it now.
-                // Strategy: I will add the signal to CameraWorker in the previous step's header modification? 
-                // I missed adding it to CameraWorker class in the previous turn's replacement.
-                // I will calculate FPS in the GUI for now to keep it simple, OR re-edit the header.
-                // Re-editing header is safer. I'll do that in a separate tool call if needed.
-                // For now, let's just count frames and print debug.
-                // BETTER: The user asked to "Show FPS".
-                // I will emit frameReady. The main thread can count them.
+                emit fpsChanged(fps);
                 
                 fpsTimer.restart();
                 frameCount = 0;
@@ -199,6 +176,7 @@ bool MindVisionCamera::start()
     // Connect signals and slots for thread management
     connect(m_workerThread, &QThread::started, m_worker, &CameraWorker::process);
     connect(m_worker, &CameraWorker::frameReady, this, &MindVisionCamera::frameReady);
+    connect(m_worker, &CameraWorker::fpsChanged, this, &MindVisionCamera::fpsChanged);
     
     // Clean up worker and thread when finished
     connect(m_worker, &CameraWorker::finished, m_workerThread, &QThread::quit);

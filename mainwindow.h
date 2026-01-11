@@ -9,10 +9,13 @@
 #include <QCheckBox>
 #include <QSpinBox>
 #include <QDoubleSpinBox>
+#include <QSlider>
 #include <QStatusBar>
 #include <QGroupBox>
+#include <QProcess>
 #include <QDebug>
 #include "MindVisionCamera.h"
+#include "VideoThread.h"
 
 class MainWindow : public QMainWindow
 {
@@ -28,10 +31,12 @@ private slots:
     void handleCameraError(QString message);
     void onStartClicked();
     void onStopClicked();
+    void onRecordClicked();
     
     // Control Slots
     void onAutoExposureToggled(bool checked);
     void onExposureTimeChanged(double value);
+    void onExposureSliderChanged(int value);
     void onGainChanged(int value);
 
 private:
@@ -41,11 +46,13 @@ private:
     QLabel *m_videoLabel;
     QPushButton *m_startBtn;
     QPushButton *m_stopBtn;
+    QPushButton *m_recordBtn;
     
     // Controls
     QGroupBox *m_controlsGroup;
     QCheckBox *m_chkAutoExposure;
     QDoubleSpinBox *m_spinExposureTime;
+    QSlider *m_sliderExposure;
     QSpinBox *m_spinGain;
     
     // Status Bar
@@ -53,6 +60,10 @@ private:
 
     // Camera Object
     MindVisionCamera *m_camera;
+
+    // Recording
+    VideoThread *m_videoThread;
+    bool m_recordingRequested;
 };
 
 #endif // MAINWINDOW_H

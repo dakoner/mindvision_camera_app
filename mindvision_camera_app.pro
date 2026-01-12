@@ -13,15 +13,14 @@ INCLUDEPATH += Include
 
 SOURCES += \
     main.cpp \
-    mainwindow.cpp \
-    MindVisionCamera.cpp \
-    VideoThread.cpp
+    mainwindow.cpp
 
 HEADERS += \
-    mainwindow.h \
-    MindVisionCamera.h \
-    VideoThread.h
+    mainwindow.h
 
 # Link against the MindVision SDK library
 # Point to the Lib directory and link against the X64 library
-LIBS += -L$$PWD/Lib -lMVCAMSDK_X64
+LIBS += -L../mindvision_qobject/Lib -lMVCAMSDK_X64
+
+INCLUDEPATH += ../mindvision_qobject
+LIBS += -L../mindvision_qobject/release -lmindvision_qobject

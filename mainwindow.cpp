@@ -269,17 +269,28 @@ void MainWindow::onExposureTimeChanged(double value)
 {
     // Update camera
     m_camera->setExposureTime(value);
-    
-    // Update slider without triggering loop
+
+    // After setting, retrieve the actual exposure time from the camera
+    // as the library might adjust it to a "nearby value".
+    double actualExp = m_camera->getExposureTime();
+
+    // Update the spin box with the actual value received from the camera
+    // Block signals to prevent re-triggering onExposureTimeChanged
+    m_spinExposureTime->blockSignals(true);
+    m_spinExposureTime->setValue(actualExp);
+    m_spinExposureTime->blockSignals(false);
+
+    // Update the slider to reflect the actual exposure time
     double minExp = m_spinExposureTime->minimum();
     double maxExp = m_spinExposureTime->maximum();
     double range = maxExp - minExp;
-    
-    m_sliderExposure->blockSignals(true);
+    int val = 0;
     if (range > 0) {
-        int val = static_cast<int>((value - minExp) / range * 10000);
-        m_sliderExposure->setValue(val);
+        val = static_cast<int>((actualExp - minExp) / range * 10000.0);
     }
+
+    m_sliderExposure->blockSignals(true);
+    m_sliderExposure->setValue(val);
     m_sliderExposure->blockSignals(false);
 }
 

@@ -22,5 +22,5 @@ HEADERS += \
 # Point to the Lib directory and link against the X64 library
 LIBS += -L../mindvision_qobject/Lib -lMVCAMSDK_X64
 
-INCLUDEPATH += ../mindvision_qobject
-LIBS += -L../mindvision_qobject/release -lmindvision_qobject
+INCLUDEPATH += ../mindvision_qobject/src
+LIBS += -L../mindvision_qobject/release -L$$PWD -lmindvision_qobject
